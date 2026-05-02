@@ -1,0 +1,34 @@
+# Diffie-Hellman Key Exchange Implementation
+
+def diffie_hellman():
+    # Public values
+    p = int(input("Enter a prime number (p): "))
+    g = int(input("Enter a primitive root (g): "))
+
+    # Private keys
+    a = int(input("Enter private key for User A: "))
+    b = int(input("Enter private key for User B: "))
+
+    # Public keys
+    A = pow(g, a, p)
+    B = pow(g, b, p)
+
+    print("\nPublic key of User A:", A)
+    print("Public key of User B:", B)
+
+    # Shared secret computation
+    shared_key_A = pow(B, a, p)
+    shared_key_B = pow(A, b, p)
+
+    print("\nShared key computed by User A:", shared_key_A)
+    print("Shared key computed by User B:", shared_key_B)
+
+    if shared_key_A == shared_key_B:
+        print("\nKey exchange successful! Shared secret key is:", shared_key_A)
+    else:
+        print("\nError in key exchange")
+
+
+# ---------- MAIN PROGRAM ----------
+
+diffie_hellman()
